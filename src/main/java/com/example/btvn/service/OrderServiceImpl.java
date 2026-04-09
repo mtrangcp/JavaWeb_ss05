@@ -13,8 +13,8 @@ import java.util.List;
 
 @Service
 public class OrderServiceImpl implements OrderService {
-    private static final double TAX_RATE = 0.08;      // 8% VAT
-    private static final double SERVICE_FEE_RATE = 0.05; // 5% service fee
+    private static final double TAX_RATE = 0.08;
+    private static final double SERVICE_FEE_RATE = 0.05;
 
     @Autowired
     private OrderRepository orderRepository;
@@ -37,7 +37,6 @@ public class OrderServiceImpl implements OrderService {
         }
         order.setItems(items);
 
-        // TẤT CẢ TÍNH TOÁN ĐỀU Ở SERVICE - DUMB VIEW
         int subtotal = calculateSubtotal(order);
         int tax = calculateTax(subtotal);
         int serviceFee = calculateServiceFee(subtotal);

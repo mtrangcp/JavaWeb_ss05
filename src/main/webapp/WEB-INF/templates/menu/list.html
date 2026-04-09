@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+<head>
+    <title>Danh sách món ăn</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>🍽️ Thực đơn hôm nay</h1>
+
+    <form th:action="@{/menu/search}" method="get" style="margin-bottom: 20px;">
+        <input type="text" name="keyword" placeholder="Tìm món ăn..."
+               th:value="${keyword}" style="padding: 8px; width: 250px;">
+        <button type="submit" style="padding: 8px 15px;">🔍 Tìm kiếm</button>
+        <a th:href="@{/menu}" style="margin-left: 10px;">Xem tất cả</a>
+    </form>
+
+    <p><strong>Có <span th:text="${totalDishes}">0</span> món ăn</strong></p>
+
+    <ul th:if="${not #lists.isEmpty(dishes)}">
+        <li th:each="dish : ${dishes}" style="margin-bottom: 15px;">
+            <a th:href="@{/menu/detail/{id}(id=${dish.id})}"
+               th:text="${dish.name}"
+               style="font-size: 18px; font-weight: bold;">Tên món</a>
+            <br>
+            <span style="color: #d35400;">💰 <span th:text="${dish.price}">0</span> VND</span>
+            <br>
+            <span style="font-size: 14px; color: #666;" th:text="${dish.description}">Mô tả</span>
+        </li>
+    </ul>
+
+    <p th:if="${#lists.isEmpty(dishes)}" style="color: red; text-align: center;">
+        ⚠️ Không tìm thấy món ăn nào!
+    </p>
+</div>
+</body>
+</html>

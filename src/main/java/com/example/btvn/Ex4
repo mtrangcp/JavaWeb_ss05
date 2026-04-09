@@ -1,0 +1,16 @@
+
+Tiêu chí	            (A) Copy-paste Header/Footer	                (B) Sử dụng Layout Dialect (layout:decorate)
+Tái sử dụng code	    Kém – Mỗi trang phải copy lại	                Cao – Chỉ viết một lần trong layout
+Bảo trì	                Khó – Sửa header/footer phải sửa tất cả file	Dễ – Sửa một nơi, tự động cập nhật toàn bộ
+Nhất quán giao diện	    Dễ sai lệch do copy thiếu hoặc lỗi	            Luôn đồng nhất
+Hiệu suất	            Nhanh hơn một chút (không xử lý thêm dialect)	Chấp nhận được (xử lý template thêm 1 bước)
+Phân tách trách nhiệm	Không rõ ràng	                                Rõ ràng: layout chứa khung, trang con chỉ chứa nội dung
+Độ phức tạp setup	    Không cần cấu hình gì thêm	                    Cần cấu hình LayoutDialect trong Java
+Phù hợp dự án lớn	    Không	                                        Rất tốt
+
+
+- phải đăng ký LayoutDialect vì:
+Spring MVC không tự động hiểu cú pháp layout:decorate, layout:fragment.
+Để sử dụng được Layout Dialect, phải:
+ + Thêm thư viện nz.net.ultraq.thymeleaf:layout-dialect vào pom.xml.
+ + Đăng ký bean LayoutDialect vào SpringTemplateEngine.

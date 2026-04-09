@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title layout:title="Restaurant">Nhà hàng Ẩm Thực</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background-color: #8B4513;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        header img {
+            max-width: 100px;
+            height: auto;
+        }
+        nav {
+            background-color: #D2691E;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .container {
+            flex: 1;
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+            width: 100%;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: auto;
+        }
+        .restaurant-name {
+            font-size: 24px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img th:src="@{/images/logo.png}" alt="Logo nhà hàng" onerror="this.src='https://via.placeholder.com/100'">
+    <div class="restaurant-name">Nhà hàng Hương Việt</div>
+    <div>Mang hương vị truyền thống đến từng bữa ăn</div>
+</header>
+
+<nav>
+    <a th:href="@{/menu}">Danh sách món ăn</a>
+    <a th:href="@{/contact}"> Liên hệ</a>
+</nav>
+
+<div class="container" layout:fragment="content">
+</div>
+
+<footer>
+    <p>123 Đường Ẩm Thực, Quận 1, TP.HCM</p>
+    <p>Hotline: 1900 1234 | ✉️ Email: contact@huongviet.com</p>
+    <p>© 2025 Nhà hàng Hương Việt - Tất cả các quyền được bảo lưu</p>
+</footer>
+
+</body>
+</html>

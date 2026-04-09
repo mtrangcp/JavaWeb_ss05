@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+<head>
+  <title>Thực đơn ưu đãi - Nhà hàng Hương Việt</title>
+  <style>
+    .promotion-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+      padding: 20px 0;
+    }
+
+    .dish-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+
+    .hot-deal-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #ff4444;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 12px;
+      animation: pulse 1.5s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .dish-info {
+      padding: 20px;
+    }
+
+    .dish-name {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .dish-description {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+
+    .price-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .original-price {
+      color: #999;
+      text-decoration: line-through;
+      font-size: 14px;
+    }
+
+    .discounted-price {
+      color: #e74c3c;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .discount-badge {
+      background: #ff9800;
+      color: white;
+      padding: 3px 8px;
+      border-radius: 15px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .no-promotion {
+      text-align: center;
+      padding: 60px 20px;
+      background: #fff3e0;
+      border-radius: 12px;
+    }
+
+    .no-promotion i {
+      font-size: 64px;
+      color: #ff9800;
+      margin-bottom: 20px;
+    }
+
+    .no-promotion h3 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .no-promotion p {
+      color: #666;
+    }
+
+    .section-title {
+      margin-bottom: 20px;
+      color: #8B4513;
+      border-left: 4px solid #ff9800;
+      padding-left: 15px;
+    }
+  </style>
+</head>
+<body>
+<div layout:fragment="content">
+
+  <div th:if="${hasPromotions}">
+    <h2 class="section-title">🎉 Thực đơn ưu đãi đặc biệt</h2>
+    <p>Nhân dịp khai trương, nhà hàng giảm giá sốc nhiều món ăn hấp dẫn. Đặt ngay kẻo lỡ!</p>
+
+    <div class="promotion-container">
+      <div th:each="dish : ${dishes}" class="dish-card">
+
+        <div th:if="${dish.discountPercent > 20}" class="hot-deal-badge">
+          🔥 HOT DEAL
+        </div>
+
+        <div class="dish-info">
+          <div class="dish-name" th:text="${dish.name}">Tên món</div>
+          <div class="dish-description" th:text="${dish.description}">Mô tả</div>
+
+          <div class="price-container">
+            <span class="original-price"
+                  th:text="${#numbers.formatDecimal(dish.originalPrice, 0, 'COMMA')} + ' VNĐ'">
+                                0 VNĐ
+                            </span>
+
+            <span class="discounted-price"
+                  th:text="${#numbers.formatDecimal(dish.originalPrice * (100 - dish.discountPercent) / 100, 0, 'COMMA')} + ' VNĐ'">
+                                0 VNĐ
+                            </span>
+
+            <span class="discount-badge"
+                  th:text="'-' + ${dish.discountPercent} + '%'">
+                                -0%
+                            </span>
+          </div>
+
+          <div th:if="${dish.discountPercent > 20}" style="margin-top: 10px; color: #ff4444; font-size: 13px;">
+            ⚡ Siêu ưu đãi có hạn! Đặt ngay hôm nay.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div th:unless="${hasPromotions}" class="no-promotion">
+    <i class="fas fa-tags"></i>
+    <h3>🍽️ Hiện chưa có chương trình ưu đãi</h3>
+    <p>Quý khách vui lòng quay lại sau để cập nhật những ưu đãi hấp dẫn nhất từ nhà hàng Hương Việt!</p>
+    <p style="margin-top: 20px;">
+      <a th:href="@{/menu}" class="btn" style="display: inline-block; background: #8B4513; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
+        📋 Xem thực đơn chính
+      </a>
+    </p>
+  </div>
+
+</div>
+</body>
+</html>

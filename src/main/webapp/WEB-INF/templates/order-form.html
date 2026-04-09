@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+<head>
+    <title>Đặt món nhanh - SMART ORDER</title>
+    <style>
+        .dish-item {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+        .price { color: #e67e22; font-weight: bold; }
+        .total-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .error { color: red; padding: 10px; background: #ffe6e6; border-radius: 5px; }
+    </style>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>🍕 SMART ORDER - Đặt món nhanh</h1>
+
+    <div th:if="${error}" class="error" th:text="${error}">Lỗi hiển thị ở đây khi mở file HTML</div>
+
+    <form th:action="@{/bai5/order}" th:object="${orderRequest}" method="post">
+        <div>
+            <label>Tên khách hàng:</label>
+            <input type="text" th:field="*{customerName}" placeholder="Nhập tên của bạn"
+                   value="Khách hàng mẫu" />
+        </div>
+
+        <div>
+            <label>Số điện thoại:</label>
+            <input type="tel" th:field="*{customerPhone}" placeholder="0901234567"
+                   value="0901234567" />
+        </div>
+
+        <h3>Chọn món ăn:</h3>
+        <div th:each="dish, iterStat : ${dishes}" class="dish-item">
+            <input type="checkbox" th:name="items[__${iterStat.index}__].dishId"
+                   th:value="${dish.id}" />
+            <strong th:text="${dish.name}">Phở bò đặc biệt (Mock)</strong><br/>
+            <span th:text="${dish.description}">Món ăn truyền thống thơm ngon</span><br/>
+            <span class="price" th:text="'Giá: ' + ${dish.price} + ' VND'">Giá: 75,000 VND</span>
+            <input type="number" th:name="items[__${iterStat.index}__].quantity"
+                   min="0" max="10" value="0" style="width: 60px; margin-left: 10px;" />
+        </div>
+
+
+        <div class="dish-item" th:remove="all-but-first">
+            <strong>Phở bò đặc biệt (Mẫu)</strong><br/>
+            <span>Nước dùng đậm đà, thịt bò mềm</span><br/>
+            <span class="price">Giá: 75,000 VND</span>
+            <input type="number" min="0" max="10" value="0" style="width: 60px; margin-left: 10px;" />
+        </div>
+
+        <div>
+            <label>Ghi chú:</label>
+            <textarea th:field="*{note}" rows="3" placeholder="Ghi chú về món ăn...">Không hành, không ngọt</textarea>
+        </div>
+
+        <button type="submit">✅ Đặt hàng ngay</button>
+    </form>
+
+    <div class="total-box">
+        <p><strong>Lưu ý:</strong> Tổng tiền, thuế (8%) và phí dịch vụ (5%) sẽ được tính tự động sau khi đặt hàng.</p>
+    </div>
+</div>
+</body>
+</html>

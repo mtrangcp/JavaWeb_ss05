@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+<head>
+    <title>Xác nhận đơn hàng</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>✅ Xác nhận đơn hàng</h1>
+
+    <div th:if="${order}">
+        <h3>Thông tin đơn hàng: <span th:text="${order.orderId}">ORD123456</span></h3>
+        <p>Khách hàng: <span th:text="${order.customerName}">Nguyễn Văn A</span></p>
+        <p>Điện thoại: <span th:text="${order.customerPhone}">0901234567</span></p>
+        <p>Thời gian: <span th:text="${order.orderTime}">2024-01-15T10:30:00</span></p>
+
+        <h3>Chi tiết món ăn:</h3>
+        <table border="1" cellpadding="8">
+            <thead>
+            <tr><th>Tên món</th><th>Số lượng</th><th>Đơn giá</th><th>Thành tiền</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${order.items}">
+                <td th:text="${item.dish.name}">Phở bò</td>
+                <td th:text="${item.quantity}">2</td>
+                <td th:text="${item.dish.price} + ' VND'">75,000 VND</td>
+                <td th:text="${item.dish.price * item.quantity} + ' VND'">150,000 VND</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div style="margin-top: 20px;">
+            <p>Tạm tính: <strong th:text="${#numbers.formatDecimal(order.subtotal, 0, 'COMMA')} + ' VND'">0 VND</strong></p>
+            <p>Thuế VAT (8%): <strong th:text="${#numbers.formatDecimal(order.tax, 0, 'COMMA')} + ' VND'">0 VND</strong></p>
+            <p>Phí dịch vụ (5%): <strong th:text="${#numbers.formatDecimal(order.serviceFee, 0, 'COMMA')} + ' VND'">0 VND</strong></p>
+            <p style="font-size: 20px; color: red;">Tổng cộng: <strong th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA')} + ' VND'">0 VND</strong></p>
+        </div>
+
+        <a th:href="@{/bai5/order}">🔄 Đặt món mới</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+Bài 2: Hiển thị danh sách món ăn với Thymeleaf
+
+- Xử lý luồng dữ liệu
+1. Client gọi `GET /bai2/dishes`
+2. `DishController` nhận request → gọi `DishService.getDishList()`
+3. `DishService` trả về `List<Dish>`
+4. Controller gắn vào Model với key "dishes"
+5. View `dish-list.html` xử lý:
+   - Kiểm tra `dishes == null or empty` → hiển thị thông báo
+   - Có dữ liệu → lặp bằng `th:each`
+   - Dùng `th:if`/`th:unless` hoặc `th:switch` để phân biệt trạng thái
+
+-->  Biểu thức Thymeleaf đã dùng
+- `th:each` - lặp danh sách
+- `th:if` / `th:unless` - điều kiện
+- `th:switch` / `th:case` - rẽ nhánh
+- `th:text` - hiển thị văn bản
+- `${dish.available}` - truy xuất property
+
+-->  Kết quả
+- Món còn hàng: chữ "Còn hàng" màu xanh
+- Món hết hàng: chữ "Hết hàng" màu đỏ, in đậm
+- Danh sách rỗng: hiển thị thông báo thân thiện
+
+
+

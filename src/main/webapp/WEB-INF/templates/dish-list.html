@@ -3,22 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <title>Thực đơn nhà hàng</title>
-    <style>
-        table { border-collapse: collapse; width: 80%; margin: 20px auto; }
-        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
-        th { background-color: #4CAF50; color: white; }
-        .available { color: green; }
-        .unavailable { color: red; font-weight: bold; }
-        .message { text-align: center; color: orange; font-size: 18px; margin: 50px; }
-    </style>
+    <style> table {
+        border-collapse: collapse;
+        width: 80%;
+        margin: 20px auto;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    .available {
+        color: green;
+    }
+
+    .unavailable {
+        color: red;
+        font-weight: bold;
+    }
+
+    .message {
+        text-align: center;
+        color: orange;
+        font-size: 18px;
+        margin: 50px;
+    }
+
+    .edit-btn {
+        background-color: #2196F3;
+        color: white;
+        padding: 5px 10px;
+        text-decoration: none;
+        border-radius: 3px;
+    }
+
+    .edit-btn:hover {
+        background-color: #0b7dda;
+    }
+
+    .error-msg {
+        text-align: center;
+        color: red;
+        margin: 10px;
+        font-weight: bold;
+    }
+
+    .success-msg {
+        text-align: center;
+        color: green;
+        margin: 10px;
+        font-weight: bold;
+    } </style>
 </head>
 <body>
 <h2 style="text-align:center;">Thực đơn nhà hàng</h2>
 
+<div th:if="${errorMessage}" th:text="${errorMessage}" class="error-msg"></div>
+<div th:if="${successMessage}" th:text="${successMessage}" class="success-msg"></div>
 <div th:if="${dishes == null or dishes.isEmpty()}" class="message">
     Hiện tại nhà hàng đang cập nhật thực đơn, vui lòng quay lại sau
 </div>
-
 <table th:unless="${dishes == null or dishes.isEmpty()}">
     <thead>
     <tr>
@@ -26,6 +77,7 @@
         <th>Tên món</th>
         <th>Giá (VNĐ)</th>
         <th>Trạng thái</th>
+        <th>Hành động</th>
     </tr>
     </thead>
     <tbody>
@@ -34,11 +86,10 @@
         <td th:text="${dish.name}">Tên món</td>
         <td th:text="${dish.price} + ' đ'">0 đ</td>
         <td>
-
             <span th:if="${dish.available}" class="available">Còn hàng</span>
             <span th:unless="${dish.available}" class="unavailable">Hết hàng</span>
-
         </td>
+        <td><a th:href="@{/bai3/edit/{id}(id=${dish.id})}" class="edit-btn">Chỉnh sửa</a></td>
     </tr>
     </tbody>
 </table>

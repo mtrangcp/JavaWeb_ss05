@@ -1,0 +1,21 @@
+Luồng dữ liệu chi tiết:
+
+Người dùng nhìn thấy danh sách món ăn ở /bai2/dishes
+Mỗi dòng có nút "Chỉnh sửa" với đường dẫn /bai3/edit/{id}
+Click vào nút, trình duyệt gửi GET request tới /bai3/edit/2 (ví dụ id=2)
+AdminDishController.showEditForm() nhận id=2 qua @PathVariable
+Gọi adminDishService.findById(2) để lấy đối tượng Dish
+Nếu tìm thấy: thêm dish vào model, trả về view edit-dish.html
+
+Nếu không tìm thấy: thêm errorMessage vào flash attributes, redirect về /bai2/dishes
+edit-dish.html sử dụng th:object="${dish}" để binding
+Các input sử dụng th:field để tự động điền giá trị cũ
+Submit form POST /bai3/update với dữ liệu đã sửa
+Controller cập nhật qua service, redirect về danh sách kèm thông báo thành công
+
+Các biểu thức Thymeleaf sử dụng:
+@{/bai3/edit/{id}(id=${dish.id})} - URL động
+th:object="${dish}" - khai báo đối tượng binding
+th:field="*{name}" - binding field name
+th:field="*{price}" - binding field price
+th:field="*{available}" - binding field available
